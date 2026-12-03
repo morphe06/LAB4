@@ -166,7 +166,7 @@ namespace WPF_PLINQ
         {
             if (rbParallel.IsChecked == true)
                 return new PlinqSearch();
-            return new LinqSearch();
+            return new LinqSearch(); //ТЕСТ ВЕТКИ
         }
     }
 }
