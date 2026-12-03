@@ -6,17 +6,17 @@ using System.Threading.Tasks;
 
 namespace WPF_PLINQ.Classes
 {
-    //обычный LINQ, все в одном потоке
+    
     internal class LinqSearch : INumberSearch
     {
         public int[] FindEven(int[] numbers)
         {
-            return numbers.Where(x => x % 2 == 0).OrderBy(x => x).ToArray(); //ToArray сразу выполняет запрос
+            return numbers.Where(x => x % 2 == 0).OrderBy(x => x).ToArray();
         }
 
         public int[] FindOdd(int[] numbers)
         {
-            return numbers.Where(x => x % 2 != 0).OrderBy(x => x).ToArray(); //!= 0: у -7 остаток -1, а не 1
+            return numbers.Where(x => x % 2 != 0).OrderBy(x => x).ToArray(); 
         }
 
         public int[] FindFirstLastSum6(int[] numbers)

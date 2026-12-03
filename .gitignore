@@ -1,7 +1,3 @@
-#служебные папки студии и сборки
+bin/
+obj/
 .vs/
-[Bb]in/
-[Oo]bj/
-*.user
-*.suo
-TestResults/

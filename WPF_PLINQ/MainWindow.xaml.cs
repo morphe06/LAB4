@@ -18,8 +18,8 @@ namespace WPF_PLINQ
     /// </summary>
     public partial class MainWindow : Window
     {
-        private readonly Random rnd = new Random(); //один генератор на все окно
-        private int[]? numbers; //null, пока массив не создан
+        private readonly Random rnd = new Random(); 
+        private int[]? numbers; 
         private readonly string[] titles = { "Четные", "Нечетные", "1-я + посл. = 6", "Есть 666" };
 
         public MainWindow()
@@ -44,12 +44,12 @@ namespace WPF_PLINQ
             tbCompare.Text = "";
         }
 
-        //как в исправленной лаб. 3, TryParse вместо Convert, на каждую ошибку ввода свое сообщение
+
         private bool GetInput(out int count, out int from, out int to)
         {
             from = 0; //иначе не компилируется
             to = 0;
-            if (!int.TryParse(tbCount.Text, out count) || count <= 0 || count > 20000000) //больше 20 млн массив и сортировка займут много памяти
+            if (!int.TryParse(tbCount.Text, out count) || count <= 0 || count > 20000000)
             {
                 MessageBox.Show("Размер массива: целое число от 1 до 20000000", "Неверный ввод", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return false;
@@ -59,7 +59,7 @@ namespace WPF_PLINQ
                 MessageBox.Show("Диапазон чисел вводится целыми числами", "Неверный ввод", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return false;
             }
-            if (from < -100000000 || to > 100000000) //с запасом, чтобы to + 1 не вышло за int
+            if (from < -100000000 || to > 100000000) 
             {
                 MessageBox.Show("Диапазон можно брать в пределах плюс-минус 100000000", "Неверный ввод", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return false;
@@ -75,16 +75,16 @@ namespace WPF_PLINQ
         private void btRun_Click(object sender, RoutedEventArgs e)
         {
             if (numbers == null)
-                Generate(); //массив еще не создавали
+                Generate(); 
             if (numbers == null)
-                return; //ввод неверный
+                return; 
 
             INumberSearch search = GetSearch(); //linq/plinq
             int query = cbQuery.SelectedIndex;
 
             Warmup(search, numbers); //пробный запуск
 
-            Stopwatch sw = Stopwatch.StartNew(); //сортировка и ToArray тоже внутри замера
+            Stopwatch sw = Stopwatch.StartNew(); 
             int[] result = RunQuery(search, query, numbers);
             sw.Stop();
 

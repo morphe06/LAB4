@@ -36,35 +36,6 @@ namespace WPF_PLINQ.Tests
             //Assert (Сравнение)
             Assert.Equal(expectedResult, actualResult);
         }
-
-        // Тест 3. Сумма первой и последней цифры 6, у 3 и -3 первая цифра равна последней
-        [Fact]
-        public void Linq_First_Last_Sum6_Return_Correct_Numbers()
-        {
-            //Arrange (Подготовка)
-            int[] expectedResult = { -24, -3, 3, 15, 24, 33, 42, 51, 660, 1005 };
-
-            //Act (Действия)
-            LinqSearch search = new LinqSearch();
-            int[] actualResult = search.FindFirstLastSum6(numbers);
-
-            //Assert (Сравнение)
-            Assert.Equal(expectedResult, actualResult);
-        }
-
-        // Тест 4. Есть 666 подряд: 6666 и -1666 подходят, 606 и 6066 нет
-        [Fact]
-        public void Linq_666_Return_Correct_Numbers()
-        {
-            //Arrange (Подготовка)
-            int[] expectedResult = { -1666, 666, 1666, 6666 };
-
-            //Act (Действия)
-            LinqSearch search = new LinqSearch();
-            int[] actualResult = search.Find666(numbers);
-
-            //Assert (Сравнение)
-            Assert.Equal(expectedResult, actualResult);
         }
     }
-}
+

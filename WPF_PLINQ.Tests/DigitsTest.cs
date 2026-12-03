@@ -4,7 +4,7 @@ namespace WPF_PLINQ.Tests
 {
     public class DigitsTest
     {
-        // Тест 9. У отрицательного числа цифры берутся по модулю, минус не цифра
+        // Тест 4. У отрицательного числа цифры берутся по модулю, минус не цифра
         [Fact]
         public void Digits_Negative_Number_Use_Modulus()
         {
